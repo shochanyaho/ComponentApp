@@ -1,0 +1,34 @@
+﻿@{
+    ViewData["Title"] = "QRコード生成";
+}
+
+<h2>QRコード生成</h2>
+
+<div class="container">
+    <input id="idInput" type="text" placeholder="IDを入力してください" maxlength="20" />
+    <button id="genBtn">QRコード生成</button>
+    <div id="qrcode"></div>
+</div>
+
+<form asp-controller="QRCode" asp-action="QRReader" method="get">
+    <button type="submit">QRコード読み込み画面へ</button>
+</form>
+
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+    const qr = new QRCode(document.getElementById("qrcode"), {
+        width: 200,
+        height: 200
+    });
+
+    document.getElementById("genBtn").addEventListener("click", () => {
+        const id = document.getElementById("idInput").value.trim();
+        if (!id) {
+            alert("IDを入力してください");
+            return;
+        }
+        qr.clear();
+        qr.makeCode(id);
+    });
+</script>

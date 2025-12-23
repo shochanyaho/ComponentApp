@@ -1,0 +1,12 @@
+﻿@{
+    ViewData["Title"] = "QRコード機能";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<form asp-controller="QRCode" asp-action="QRCreater" method="get">
+    <button type="submit">QRコード作成画面へ</button>
+</form>
+<form asp-controller="QRCode" asp-action="QRReader" method="get">
+    <button type="submit">QRコード読み込み画面へ</button>
+</form>

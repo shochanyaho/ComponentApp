@@ -1,0 +1,54 @@
+﻿@{
+    ViewData["Title"] = "QRコード読み取り";
+}
+
+<h2>QRコード読み取り</h2>
+
+<div>
+    <button id="startCameraBtn">カメラで読み取る</button>
+    <input type="file" id="fileInput" accept="image/*">
+</div>
+
+<div id="reader" style="width:300px; margin-top:20px;"></div>
+
+<p>読み取り結果：<strong id="result"></strong></p>
+
+<form asp-controller="QRCode" asp-action="QRCreater" method="get">
+    <button type="submit">QRコード作成画面へ</button>
+</form>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+<script>
+    const resultEl = document.getElementById("result");
+    const readerId = "reader";
+    const html5QrCode = new Html5Qrcode(readerId);
+
+    // 📷 カメラで読み取り
+    document.getElementById("startCameraBtn").addEventListener("click", async () => {
+        try {
+            await html5QrCode.start(
+                { facingMode: "environment" },
+                { fps: 10, qrbox: 250 },
+                (decodedText) => {
+                    resultEl.textContent = decodedText;
+                    html5QrCode.stop(); // 読めたら停止
+                }
+            );
+        } catch (err) {
+            alert("カメラを起動できません: " + err);
+        }
+    });
+
+    // 🖼 画像ファイルから読み取り
+    document.getElementById("fileInput").addEventListener("change", async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        try {
+            const decodedText = await html5QrCode.scanFile(file, true);
+            resultEl.textContent = decodedText;
+        } catch (err) {
+            alert("QRコードを読み取れませんでした");
+        }
+    });
+</script>
